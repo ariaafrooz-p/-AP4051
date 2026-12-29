@@ -41,7 +41,7 @@ class AlgebraicElement(ABC):
 class Integer(AlgebraicElement):
     _PATTERN = re.compile(r"[+-]?[0-9]+")
 
-    def __init__(self, value: int): 
+    def __init__(self, value: int):
         if not _is_int(value):
             raise TypeError("Integer value must be an int")
         self.__value = value
