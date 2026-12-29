@@ -1,12 +1,17 @@
 from decimal import Decimal
 
 from driver import Driver
-from order import (CATEGORIES, DRIVER_STATUSES, ENDPOINTS, ORDER_STATUSES, Order,
-                   manhattan, validate_choice, validate_int,
-                   validate_position, validate_username)
+from order import Order
+from validation import (CATEGORIES, DRIVER_STATUSES, ENDPOINTS, ORDER_STATUSES,
+                        validate_choice, validate_int, validate_position,
+                        validate_positive_decimal, validate_username)
 
 _DRIVER_SHARE = Decimal("0.8")
 _COMPANY_SHARE = Decimal("0.2")
+
+
+def manhattan(a, b):
+    return abs(a[0] - b[0]) + abs(a[1] - b[1])
 
 
 class DeliverySystem:
@@ -165,10 +170,7 @@ class DeliverySystem:
         Raises TypeError/ValueError for a non-Decimal / non-positive amount.
         """
         validate_int(order_id, "order_id", 1)
-        if not isinstance(amount, Decimal):
-            raise TypeError("amount must be a Decimal")
-        if not amount > 0:
-            raise ValueError("amount must be positive")
+        validate_positive_decimal(amount, "amount")
         order = self._orders.get(order_id)
         if order is None or order.status != "DELIVERED":
             return False

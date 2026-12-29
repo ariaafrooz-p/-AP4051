@@ -10,7 +10,8 @@ python main.py < input.txt
 | فایل | مسئولیت |
 |---|---|
 | `driver.py` | `Driver`: اطلاعات و وضعیت یک راننده (Propertyهای فقط‌خواندنی) |
-| `order.py` | `Order`: اطلاعات و وضعیت یک سفارش + توابع اعتبارسنجی مشترک (`TypeError`/`ValueError`) |
+| `order.py` | `Order`: اطلاعات و وضعیت یک سفارش |
+| `validation.py` | ثابت‌ها و توابع اعتبارسنجی مشترک (`TypeError`/`ValueError`) |
 | `delivery_system.py` | `DeliverySystem`: تمام منطق کسب‌وکار (تخصیص، چرخه وضعیت، پرداخت، جست‌وجو) |
 | `main.py` | فقط تجزیه ورودی و قالب‌بندی خروجی؛ بدون منطق کسب‌وکار |
 
