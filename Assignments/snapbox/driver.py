@@ -10,8 +10,7 @@ class Driver:
     def __init__(self, username, position, service_category):
         self._username = validate_username(username)
         self._position = validate_position(position)
-        self._service_category = validate_choice(service_category, CATEGORIES,
-                                                 "service_category")
+        self._service_category = validate_choice(service_category, CATEGORIES, "service_category")
         self._credit = Decimal("0")
         self._status = "FREE"
         self._current_order = None
